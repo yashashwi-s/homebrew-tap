@@ -1,11 +1,11 @@
 cask "arras" do
-  version "2.4.9"
-  sha256 "d79b75ba9a21f8b7ab8c03418655827ea8ecdfaf132fd38bae34f73e0b6f2c49"
+  version "2.6.0"
+  sha256 "84905530ff789eca9995dd874fc518b30d986c66bd469528769117835f4c084b"
 
   url "https://github.com/yashashwi-s/Arras/releases/download/v#{version}/Arras.dmg"
   name "Arras"
-  desc "Photo widget that preserves each image's original aspect ratio"
-  homepage "https://arras.yashashwi.me/"
+  desc "Desktop photo widgets that keep every picture uncropped"
+  homepage "https://tryarras.tech/"
 
   livecheck do
     url :url
@@ -15,8 +15,6 @@ cask "arras" do
   # Arras ships its own updater, which replaces Arras.app in place. Left greedy,
   # `brew upgrade` would race it and reinstall a version the app already applied.
   auto_updates true
-  # Published release artifacts are arm64. Intel remains supported from source.
-  depends_on arch: :arm64
   depends_on macos: :sonoma
 
   app "Arras.app"
@@ -34,19 +32,11 @@ cask "arras" do
     "~/Library/Preferences/com.yashashwi.tableau.plist",
   ]
 
-  # Arras is ad-hoc signed rather than notarized. Homebrew tap trust verifies the
-  # cask source; it does not change macOS Gatekeeper's assessment of the app.
   caveats <<~EOS
-    Arras is ad-hoc signed and not notarized. Before opening it, verify that this
-    cask came from the official yashashwi-s/tap distribution. Try opening Arras
-    normally first. If macOS blocks it, use System Settings > Privacy & Security >
-    Open Anyway, or right-click Arras in #{appdir}, choose Open, and confirm.
+    Arras 2.6.0 is the final version from GitHub and Homebrew. It keeps working,
+    but new versions come only from the Mac App Store, where Arras is free:
+      https://apps.apple.com/app/id6824271927?pt=129614402&ct=homebrew&mt=12
 
-    If those options are unavailable and you trust the official build, remove the
-    quarantine attribute as an explicit fallback:
-      xattr -dr com.apple.quarantine "#{appdir}/Arras.app"
-
-    `brew trust yashashwi-s/tap` trusts the Homebrew tap; it does not notarize Arras
-    or bypass Gatekeeper.
+    To bring your widgets along, choose Move to App Store... from its menu bar icon.
   EOS
 end
